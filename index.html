@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HARDBAE — Digital Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       AREA KUSTOMISASI WARNA & AKSEN (EDIT SESUAI SELERA ANDA)
+       ===================================================================== */
+    :root {
+      --bg-outer: #070510;
+      --panel-bg: #07060b;
+      --pill-bg: #1f1e24;
+      --pill-border: rgba(255, 255, 255, 0.10);
+      --accent-pink: #ff2a6d;
+      --accent-purple: #8b3dff;
+      --accent-blue: #2563eb;
+      --text-main: #ffffff;
+      --text-sub: #a3a3b2;
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-outer);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(139, 61, 255, 0.36), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(255, 42, 109, 0.28), transparent 45%),
+        radial-gradient(circle at 78% 85%, rgba(37, 99, 235, 0.35), transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Bingkai Utama */
+    .stage {
+      width: 100%;
+      max-width: 1120px;
+      min-height: 620px;
+      background: var(--panel-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 28px 36px 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Cahaya Latar di Sisi Kanan */
+    .stage::before {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 520px;
+      height: 520px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255, 56, 130, 0.35), transparent 55%),
+        radial-gradient(circle at 70% 45%, rgba(139, 61, 255, 0.42), transparent 60%),
+        radial-gradient(circle at 45% 75%, rgba(37, 99, 235, 0.35), transparent 60%);
+      filter: blur(48px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+    }
+
+    .brand-mark {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent-pink);
+      display: inline-block;
+    }
+
+    .nav-capsule {
+      display: inline-flex;
+      align-items: center;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      color: var(--text-main);
+    }
+
+    .nav-item.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 2px;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent-pink);
+    }
+
+    .nav-cta {
+      background: #2b2a31;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: #3a3842;
+    }
+
+    /* Area Konten Utama */
+    .main-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 0;
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #d4d4e3;
+      margin-bottom: 6px;
+    }
+
+    .display-title {
+      font-size: clamp(2.4rem, 6.2vw, 4.6rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .lead-copy {
+      max-width: 410px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+    }
+
+    /* Tombol Aksi Kapsul + Lingkaran Ikon */
+    .action-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-dark-pill {
+      background: #17161d;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-dark-pill:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-icon-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #07060b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-icon-circle:hover {
+      transform: scale(1.06);
+    }
+
+    /* Elemen Visual 3D Abstrak (SVG Ringan Tanpa File Eksternal Berat) */
+    .visual-side {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+
+    .flow-svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      filter: drop-shadow(0 18px 40px rgba(139, 61, 255, 0.35));
+    }
+
+    /* Indikator Samping Kanan */
+    .side-meter {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 3;
+    }
+
+    .meter-tick {
+      width: 3px;
+      height: 16px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      border: none;
+    }
+
+    .meter-tick.active {
+      height: 22px;
+      background: #ffffff;
+    }
+
+    /* Kartu Proyek & Kontak */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .work-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .work-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .work-card p {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .work-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .work-link:hover {
+      color: var(--accent-pink);
+    }
+
+    /* Footer */
+    .footer-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .socials {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.82rem;
+    }
+
+    .socials a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .socials a:hover {
+      color: var(--text-main);
+    }
+
+    .scroll-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.62rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .scroll-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .step-arrows {
+      display: flex;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .step-arrows button {
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px 6px;
+    }
+
+    .step-arrows button:hover {
+      color: var(--text-main);
+    }
+
+    /* Responsif HP */
+    @media (max-width: 820px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .visual-side {
+        min-height: 210px;
+      }
+
+      .side-meter {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      .stage {
+        padding: 20px 18px 18px;
+        border-radius: 14px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-capsule {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .nav-item {
+        padding: 6px 10px;
+        font-size: 0.7rem;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage">
+    <!-- HEADER -->
+    <header class="topbar">
+      <!-- [EDIT NAMA BRAND DI SINI] -->
+      <a href="#" class="brand" onclick="goTab('home'); return false;">
+        <span class="brand-mark"></span>
+        <span>HARDBAE</span>
+      </a>
+
+      <nav class="nav-capsule" aria-label="Navigasi Utama">
+        <button class="nav-item active" data-tab="home" onclick="goTab('home')">Home</button>
+        <button class="nav-item" data-tab="about" onclick="goTab('about')">About</button>
+        <button class="nav-item" data-tab="projects" onclick="goTab('projects')">Proyek</button>
+        <button class="nav-item" data-tab="contact" onclick="goTab('contact')">Kontak</button>
+        <a href="#contact" class="nav-cta" onclick="goTab('contact'); return false;">Hubungi</a>
+      </nav>
+    </header>
+
+    <!-- KONTEN UTAMA + VISUAL KANAN -->
+    <div class="main-grid">
+      <div>
+        <!-- TAB 1: HOME -->
+        <section id="pane-home" class="tab-pane active">
+          <div class="kicker">Rizki Hardiansyah</div>
+          <h1 class="display-title">HARDBAE</h1>
+          <p class="lead-copy">
+            Ruang kerja digital untuk aplikasi web utilitas, katalog produk, dan eksplorasi antarmuka yang ringan diakses di HP maupun PC.
+          </p>
+          <div class="action-pair">
+            <button class="btn-dark-pill" onclick="goTab('projects')">Lihat Proyek</button>
+            <a href="https://instagram.com/rizkihard_" target="_blank" rel="noopener" class="btn-icon-circle" title="Instagram @rizkihard_">IG</a>
+          </div>
+        </section>
+
+        <!-- TAB 2: ABOUT -->
+        <section id="pane-about" class="tab-pane">
+          <div class="kicker">Tentang</div>
+          <h2 class="display-title" style="font-size: clamp(2rem, 4.5vw, 3.2rem);">Builder &amp; Kreator</h2>
+          <p class="lead-copy">
+            Mengembangkan proyek berbasis web statis, database Supabase, dan antarmuka modern dengan fokus pada kecepatan muat di perangkat mobile.
+          </p>
+          <div class="action-pair">
+            <button class="btn-dark-pill" onclick="goTab('projects')">Jelajahi Karya</button>
+          </div>
+        </section>
+
+        <!-- TAB 3: PROYEK -->
+        <section id="pane-projects" class="tab-pane">
+          <div class="kicker">Portofolio</div>
+          <h2 class="display-title" style="font-size: clamp(2rem, 4.5vw, 3.2rem);">Proyek Utama</h2>
+          <div class="cards-row">
+            <!-- [EDIT LINK & DESKRIPSI PROYEK DI SINI] -->
+            <article class="work-card">
+              <h3>FT - HARDBAE</h3>
+              <p>Aplikasi pencarian soal dan referensi belajar berbasis web dengan dukungan database terstruktur.</p>
+              <a href="https://fthardbae.netlify.app" target="_blank" rel="noopener" class="work-link">Buka Web ↗</a>
+            </article>
+            <article class="work-card">
+              <h3>HARDBAE STORE</h3>
+              <p>Katalog produk digital dan top-up game ringan dengan alur akses cepat untuk pengguna mobile.</p>
+              <a href="https://instagram.com/rizkihard_" target="_blank" rel="noopener" class="work-link">Update Terbaru ↗</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 4: KONTAK -->
+        <section id="pane-contact" class="tab-pane">
+          <div class="kicker">Kontak</div>
+          <h2 class="display-title" style="font-size: clamp(2rem, 4.5vw, 3.2rem);">Terhubung</h2>
+          <p class="lead-copy">
+            Ikuti pembaruan proyek, eksperimen antarmuka, dan catatan pengembangan melalui kanal resmi HARDBAE.
+          </p>
+          <div class="cards-row">
+            <a href="https://instagram.com/rizkihard_" target="_blank" rel="noopener" class="work-card" style="text-decoration:none; color:#fff;">
+              <h3>Instagram</h3>
+              <p>@rizkihard_</p>
+              <span class="work-link">Kunjungi Profil ↗</span>
+            </a>
+            <a href="https://github.com/Hardbae" target="_blank" rel="noopener" class="work-card" style="text-decoration:none; color:#fff;">
+              <h3>GitHub</h3>
+              <p>github.com/Hardbae</p>
+              <span class="work-link">Lihat Repositori ↗</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ELEMEN VISUAL ALIRAN WARNA (SVG RINGAN) -->
+      <div class="visual-side" aria-hidden="true">
+        <svg class="flow-svg" viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ribbonGrad" x1="40" y1="30" x2="380" y2="330" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff5c93" />
+              <stop offset="45%" stop-color="#9333ea" />
+              <stop offset="100%" stop-color="#2563eb" />
+            </linearGradient>
+            <linearGradient id="sheenGrad" x1="120" y1="60" x2="310" y2="300" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.05" />
+            </linearGradient>
+          </defs>
+          <path d="M265 42C325 46 378 96 364 156C350 216 285 215 275 268C265 320 180 342 116 306C52 270 58 192 125 168C192 144 205 38 265 42Z" fill="url(#ribbonGrad)" />
+          <path d="M245 66C296 72 342 112 328 164C314 216 254 212 245 258C236 304 168 320 118 290C68 260 76 196 132 174C188 152 194 60 245 66Z" fill="url(#sheenGrad)" />
+          <path d="M95 215C145 180 230 225 295 145C330 102 350 112 355 135" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- INDIKATOR GARIS SISI KANAN -->
+    <div class="side-meter" aria-label="Indikator Halaman">
+      <button class="meter-tick active" onclick="goTab('home')" title="Home"></button>
+      <button class="meter-tick" onclick="goTab('about')" title="About"></button>
+      <button class="meter-tick" onclick="goTab('projects')" title="Proyek"></button>
+      <button class="meter-tick" onclick="goTab('contact')" title="Kontak"></button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer-bar">
+      <div class="socials">
+        <a href="https://instagram.com/rizkihard_" target="_blank" rel="noopener">IG</a>
+        <a href="https://github.com/Hardbae" target="_blank" rel="noopener">GH</a>
+      </div>
+
+      <button class="scroll-badge" onclick="stepTab(1)" title="Bagian Berikutnya">
+        <span class="scroll-circle">↓</span>
+        <span>Next</span>
+      </button>
+
+      <div class="step-arrows">
+        <button onclick="stepTab(-1)" aria-label="Sebelumnya">←</button>
+        <button onclick="stepTab(1)" aria-label="Berikutnya">→</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const order = ['home', 'about', 'projects', 'contact'];
+    let idx = 0;
+
+    function goTab(name) {
+      idx = Math.max(0, order.indexOf(name));
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === name);
+      });
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === 'pane-' + name);
+      });
+      document.querySelectorAll('.meter-tick').forEach((tick, i) => {
+        tick.classList.toggle('active', i === idx);
+      });
+    }
+
+    function stepTab(delta) {
+      idx = (idx + delta + order.length) % order.length;
+      goTab(order[idx]);
+    }
+  </script>
+</body>
+</html>
